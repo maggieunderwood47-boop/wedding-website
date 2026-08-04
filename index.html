@@ -738,17 +738,6 @@
     max-width:280px;
     margin:0 auto;
   }
-  .rsvp-disabled{
-    display:inline-block;
-    padding:16px 32px;
-    border:1px solid rgba(247,243,234,0.4);
-    border-radius:100px;
-    font-size:14px;
-    letter-spacing:0.05em;
-    text-transform:uppercase;
-    font-weight:600;
-    color:rgba(247,243,234,0.7);
-  }
   .rsvp-note{
     margin-top:18px;
     font-size:12px;
@@ -793,7 +782,6 @@
      ================================================================ */
   @media (min-width:640px){
     .rsvp-btn{display:inline-block;max-width:none;padding:18px 46px;}
-    .rsvp-disabled{padding:17px 46px;}
   }
 
   @media (min-width:861px){
@@ -904,7 +892,7 @@
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#registry">Registry</a></li>
     </ul>
-    <!-- RSVP not open yet - re-add when ready: <a href="#rsvp" class="rsvp-pill">RSVP</a> -->
+    <a href="#rsvp" class="rsvp-pill">RSVP</a>
   </div>
 </nav>
 <div class="nav-scrim" id="navScrim"></div>
@@ -1152,8 +1140,8 @@
     <span class="eyebrow">Join Us</span>
     <h2>Save the date.<br>RSVP soon.</h2>
     <p>We can't wait to celebrate with you in Umbria. Please let us know if you'll be joining us.</p>
-    <span class="rsvp-disabled" aria-disabled="true">Coming Soon</span>
-    <p class="rsvp-note">Our RSVP form isn't open yet &mdash; check back soon</p>
+    <p>RSVPs will not be due until April. However, if you already know your plans and would like to let us know, you&rsquo;re welcome to RSVP early below.</p>
+    <div id="rsvp-widget"></div>
   </div>
 </section>
 
@@ -1410,11 +1398,40 @@
   }
   document.querySelectorAll('.rsvp-btn, .rsvp-pill').forEach(btn => {
     btn.addEventListener('click', (e) => {
-      e.preventDefault();
+      // Nav pill/anchor links should still navigate to #rsvp - only
+      // suppress default behavior for a real button (href="#").
+      if (btn.getAttribute('href') === '#') e.preventDefault();
       const rect = btn.getBoundingClientRect();
       burstConfetti(rect.left + rect.width / 2 + window.scrollX, rect.top + rect.height / 2 + window.scrollY);
     });
   });
+</script>
+
+<script>
+    (function (w, d, s, o, f, js, fjs) {
+        w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments) };
+        js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+        js.id = o; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+    }(window, document, 'script', 'oursvp', 'https://www.oursvp.app/widget/widget.js'));
+    oursvp('init', {
+        element: document.getElementById('rsvp-widget'),
+        eventId: 'ANEWqWjt8rfrxUEicbwz',
+        showBackBtn: true,
+        language: 'english'
+    });
+    // rsvp styling - tied to the site's own theme variables so the
+    // widget blends into the dark olive RSVP section instead of showing
+    // as a white box.
+    document.body.style.setProperty('--bg-color', 'var(--olive-dark)');
+    document.body.style.setProperty('--text-color', 'var(--stone)');
+    document.body.style.setProperty('--heading-color', 'var(--stone)');
+    document.body.style.setProperty('--date-color', 'rgba(251,246,232,0.6)');
+    document.body.style.setProperty('--accent-color', 'var(--orange)');
+    document.body.style.setProperty('--button-bg-color', 'var(--orange)');
+    document.body.style.setProperty('--button-text-color', 'var(--olive-dark)');
+    document.body.style.setProperty('--border-color', 'rgba(247,243,234,0.3)');
+    document.body.style.setProperty('--button-shape', '100px');
+    document.body.style.setProperty('--button-border-width', '1px');
 </script>
 
 </body>
