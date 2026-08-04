@@ -95,7 +95,7 @@
     position:absolute;
     top:0;left:0;
     width:100%;
-    height:44px;
+    height:14px;
     transform:translateY(-99.5%);
     pointer-events:none;
     display:block;
@@ -106,7 +106,7 @@
     position:fixed;top:0;left:0;right:0;z-index:160;
     height:var(--nav-h);
     display:flex;align-items:center;justify-content:space-between;
-    padding:0 18px;
+    padding:0 36px;
     background:rgba(251,246,232,0.85);
     backdrop-filter:blur(16px);
     -webkit-backdrop-filter:blur(16px);
@@ -199,7 +199,7 @@
     flex-direction:column;
     justify-content:center;
     text-align:center;
-    padding:24px 16px;
+    padding:24px 36px;
     color:var(--ink);
   }
   .hero-text.is-behind{
@@ -395,7 +395,7 @@
     position:relative;
     overflow:hidden;
   }
-  .schedule-intro > .reveal{position:relative;z-index:1;}
+  .schedule-intro > .reveal{position:relative;z-index:1;padding:0 36px;}
   .schedule-emboss{
     position:absolute;
     top:50%;left:50%;
@@ -715,7 +715,7 @@
     pointer-events:none;
     z-index:0;
   }
-  .rsvp .reveal{position:relative;z-index:1;}
+  .rsvp .reveal{position:relative;z-index:1;padding:0 36px;}
   .rsvp .eyebrow{color:rgba(255,232,139,0.85);}
   .rsvp h2{
     font-family:var(--sans);font-weight:500;letter-spacing:0.03em;text-transform:uppercase;
@@ -767,7 +767,7 @@
     background:var(--olive-dark);
     color:rgba(251,246,232,0.55);
     text-align:center;
-    padding:40px 24px 32px;
+    padding:40px 36px 32px;
     font-size:12.5px;
     line-height:1.6;
   }
@@ -828,6 +828,7 @@
     .story p{font-size:17px;}
 
     .schedule-intro{padding:150px 0 110px;}
+    .schedule-intro > .reveal{padding:0 120px;}
     .schedule-emboss{width:260px;max-width:30vw;}
     .schedule-intro .sub{max-width:520px;font-size:16px;}
 
@@ -843,7 +844,7 @@
     .day-num{font-size:clamp(90px,12vw,180px);opacity:0.9;}
     .day-2 .day-num,.day-3 .day-num{opacity:0.5;}
     .day-desc{font-size:16px;}
-    .seam{height:96px;}
+    .seam{height:28px;}
 
     .venue{padding:170px 0;}
     .venue .wrap{
@@ -867,6 +868,7 @@
     .faq-item p{font-size:15.5px;}
 
     .rsvp{padding:180px 0 200px;}
+    .rsvp .reveal{padding:0 120px;}
     .rsvp-mark{width:560px;}
     .rsvp p{max-width:440px;font-size:16px;}
 
