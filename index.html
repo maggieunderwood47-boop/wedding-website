@@ -479,10 +479,16 @@
     opacity:0.85;
   }
   .day-dress em{font-style:normal;opacity:0.75;}
-  .day-1{background:var(--olive-mid);color:var(--stone);}
+  /* Cards read as cream now - the colored "seam" wave above each one and a
+     tinted day number carry the color instead of a full-bleed fill. Day 2
+     stays the neutral beat in the rhythm, as it always was. */
+  .day-1{background:var(--stone);color:var(--olive-dark);}
+  .day-1 .day-num{color:var(--olive-mid);opacity:1;}
   .day-2{background:var(--stone);color:var(--olive-dark);}
-  .day-3{background:var(--orange);color:var(--olive-dark);}
-  .day-4{background:var(--olive-mid);color:var(--stone);}
+  .day-3{background:var(--stone);color:var(--olive-dark);}
+  .day-3 .day-num{color:var(--orange);opacity:1;}
+  .day-4{background:var(--stone);color:var(--olive-dark);}
+  .day-4 .day-num{color:var(--olive-mid);opacity:1;}
 
   /* ---------- Stacked-paper scroll effect: schedule-intro layers under day-1..4,
      each sticking a bit lower than the one before so a consistent strip peeks out. ---------- */
@@ -582,11 +588,10 @@
   /* ---------- Travel ---------- */
   .travel{
     padding:96px 0;
-    background:var(--olive-mid);
-    color:var(--stone);
+    background:var(--stone);
+    color:var(--ink);
   }
   .travel-head{text-align:center;margin-bottom:36px;}
-  .travel-head .eyebrow{color:var(--orange);}
   .travel-head h2{
     font-family:var(--sans);font-weight:500;letter-spacing:0.03em;text-transform:uppercase;
     font-size:17px;
@@ -596,24 +601,24 @@
     display:grid;
     grid-template-columns:1fr;
     gap:1px;
-    background:rgba(251,246,232,0.12);
-    border:1px solid rgba(251,246,232,0.12);
+    background:rgba(46,59,47,0.14);
+    border:1px solid rgba(46,59,47,0.14);
     border-radius:8px;
     overflow:hidden;
   }
   .travel-card{
-    background:var(--olive-mid);
+    background:var(--stone);
     padding:28px 24px;
   }
   .travel-card .num{
     font-family:var(--sans);font-style:normal;font-weight:500;
-    font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;display:block;
+    font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--olive-mid);margin-bottom:14px;display:block;
   }
   .travel-card h3{
     font-family:var(--sans);font-weight:500;font-size:15px;letter-spacing:0.06em;margin-bottom:10px;text-transform:uppercase;
   }
   .travel-card p{
-    font-size:14px;line-height:1.7;font-weight:300;color:rgba(251,246,232,0.72);
+    font-size:14px;line-height:1.7;font-weight:300;color:var(--olive-mid);
   }
 
   /* ---------- Registry ---------- */
@@ -1015,7 +1020,7 @@
       <div class="venue-facts">
         <div class="venue-fact venue-fact--wide"><span class="label">Address</span><span class="value">SP50, 05011 Allerona TR, Italy</span></div>
         <div class="venue-fact"><span class="label">Dates</span><span class="value">7.22.27 &ndash; 7.25.27</span></div>
-        <div class="venue-fact"><span class="label">Accommodations</span><span class="value">$250 / person, full weekend</span></div>
+        <div class="venue-fact"><span class="label">Accommodations</span><span class="value">$300 / person, full weekend</span></div>
         <div class="venue-fact"><span class="label">Included</span><span class="value">Breakfast &amp; dinner (with drinks) daily</span></div>
         <div class="venue-fact"><span class="label">Available on site</span><span class="value">Lunch &amp; drinks (à la carte)</span></div>
       </div>
